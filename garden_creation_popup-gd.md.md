@@ -20,3 +20,7 @@ These methods are called when the value of the corresponding slider or spin box 
 This method is called when the create button is pressed. It checks if the chosen values are valid and, if they are, emits the `dimensions_selected` signal with the selected dimensions.
 
 ### `_on_new_button_pressed()`
+Makes the panel visible.
+
+### `_on_exit_button_pressed()`
+Makes the panel invisible.
