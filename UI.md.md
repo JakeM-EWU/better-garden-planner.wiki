@@ -1,24 +1,40 @@
-# UI.tscn
+## UI
 
-`UI.tscn` is a scene that represents the user interface of the game.
+This scene represents the user interface (UI) for the garden planner.
 
-## Nodes
+### Properties
 
-- `UI`: The main UI node of the scene. It is of type `Node` and has a script attached to it.
-- `Garden View`: A `TileMap` node representing the garden view. It displays the garden tiles.
-- `Menu`: A `Control` node representing the menu UI.
-- `MenuBarPanel`: A `PanelContainer` node containing the menu bar.
-- `MenuBar`: A `MenuBar` node containing the menu options.
-- `File`: A `PopupMenu` node representing the file menu options.
-- `Edit`: A `PopupMenu` node representing the edit menu options.
-- `Help`: A `PopupMenu` node representing the help menu options.
-- `Action State Label`: A `Label` node for displaying the action state.
-- `Object Library`: A `Control` node representing the object library.
-- `LeftBarPanel`: A `PanelContainer` node containing the left bar UI elements.
-- `TabContainer`: A `TabContainer` node containing the tabs in the left bar.
-- `Notes`: A `VBoxContainer` node representing the notes tab in the left bar.
-- `Spacer`: A `Control` node used for spacing in the UI layout.
+- **UI** (Node): The root node of the UI.
+- **Garden View** (TileMap): A tile map used to display the garden.
+  - **Tile Set** (TileSet): The tile set used for the garden tiles.
+  - **Format** (int): The format of the tile map.
+  - **Layers**: The layers of the tile map.
+- **Menu** (Control): A control node containing the menu options and panels.
+- **VBoxContainer** (VBoxContainer): A container node for vertical layout.
+- **MenuBarPanel** (PanelContainer): A panel container for the menu bar.
+- **MenuBar** (MenuBar): A menu bar node.
+- **File** (PopupMenu): A pop-up menu for file-related options.
+- **Edit** (PopupMenu): A pop-up menu for edit-related options.
+- **Help** (PopupMenu): A pop-up menu for help-related options.
+- **Action State Label** (Label): A label displaying the current action state.
+- **HBoxContainer** (HBoxContainer): A container node for horizontal layout.
+- **Object Library** (Object Library scene): A scene containing the object library.
+- **LeftBarPanel** (PanelContainer): A panel container for the left bar.
+- **TabContainer** (TabContainer): A tab container for different tabs.
+- **Notes** (VBoxContainer): A container for notes related to the garden.
+- **Spacer** (Control): A control node used for spacing.
 
-## Scripts
+### Scripts
 
-- `ui.gd`: The script attached to the `UI` node. It handles the user interface functionality.
+- **ui.gd**: The script associated with the `UI` node.
+- **garden_view.gd**: The script associated with the `Garden View` tile map.
+
+### Connections
+
+- **tile_clicked**: Connected to the `_on_garden_view_tile_clicked` method in the UI script.
+- **tile_deleted**: Connected to the `_on_garden_view_tile_deleted` method in the UI script.
+- **tile_moved**: Connected to the `_on_garden_view_tile_moved` method in the UI script.
+- **tile_placed**: Connected to the `_on_garden_view_tile_placed` method in the UI script.
+- **id_pressed**: Connected to the `_on_file_id_pressed` and `_on_edit_id_pressed` methods in the UI script.
+- **object_selected**: Connected to the `_on_object_library_object_selected` method in the UI script.
+
