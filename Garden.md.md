@@ -1,11 +1,12 @@
-# garden.tscn
+## Garden
 
-`garden.tscn` is a scene that represents the garden.
+This scene represents a garden node.
 
-## Nodes
+### Properties
 
-- `Garden`: The main garden node of the scene. It is of type `Node` and has a script attached to it.
+- **Garden** (Node): The root node of the garden.
 
-## Scripts
+### Scripts
 
-- `Garden.gd`: The script attached to the `Garden` node. It handles the functionality related to the garden.
+- **Garden.gd**: The script associated with the `Garden` node.
+
