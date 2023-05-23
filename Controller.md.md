@@ -1,13 +1,18 @@
-# controller.tscn
+## Controller
 
-`controller.tscn` is a scene that contains the main controller node and its child nodes.
+This scene represents the main controller node of the application.
 
-## Nodes
+### Properties
 
-- `Controller`: The main controller node of the scene. It is of type `Node` and has a script attached to it.
-- `Garden`: A node representing the garden. It is of type `Node` and has a script attached to it.
-- `UI`: The user interface node. It is of type `Node` and is linked to the `UI.tscn` scene.
+- **Controller** (Node): The root node of the controller.
+  - **Garden** (Node): The node representing the garden.
+  - **UI** (PackedScene): The instance of the UI scene.
 
-## Scripts
+### Scripts
 
-- `controller.gd`: The script attached to the `Controller` node. It provides the main functionality for the game.
+- **controller.gd**: The script associated with the `Controller` node.
+
+### Scenes
+
+- **UI.tscn**: The UI scene.
+
