@@ -1,13 +1,18 @@
 # enums.gd
 
-`enums.gd` is a script that defines an enumeration, `Garden_Edit_State`, which represents the different states that the garden editor can be in.
+[View File](https://github.com/jake-mcg/better-garden-planner/blob/main/assets/scripts/enums.gd)
+
+The `enums.gd` script defines a class named `Enums`. This script is responsible for defining the `Garden_Edit_State` enum, which represents different states of editing the garden.
 
 ## Enums
 
 ### `Garden_Edit_State`
-Enumerates the different states of the garden editor:
 
-- `NONE = 0`: No action selected.
-- `PLACE = 1`: Object placement selected.
-- `DELETE = 2`: Object deletion selected.
-- `MOVE = 3`: Object movement selected.
+This enum represents different states of editing the garden. It has the following values:
+
+- `NONE`: No editing action is currently being performed.
+- `PLACE`: An object is being placed in the garden.
+- `DELETE`: An object is being deleted from the garden.
+- `MOVE`: An object is being moved within the garden.
+
+---
