@@ -1,29 +1,49 @@
+---
+
 # Garden.gd
 
-`Garden.gd` is a core script that handles the logic and data representation of the garden. It extends `Node`, and primarily functions to manage the placement of objects in the garden grid, as well as saving and loading garden states.
+[View File](https://github.com/jake-mcg/better-garden-planner/blob/main/assets/scripts/Garden.gd)
 
-## Properties
+The `Garden.gd` script defines a class named `Garden` that extends the `Node` class. This script is responsible for managing the garden data in the game, including the placement and removal of objects.
 
-- `rows`: An integer representing the number of rows in the garden grid.
-- `columns`: An integer representing the number of columns in the garden grid.
-- `placed_objects`: A 2D array storing the garden objects placed in the grid. Each element is identified by a string key.
+## Variables
 
-## Methods
+- `rows`: The number of rows in the garden.
+- `columns`: The number of columns in the garden.
+- `placed_objects`: A 2D array representing the objects placed in the garden.
+
+## Functions
 
 ### `create_garden(rows: int, columns: int) -> void`
-Creates a new garden grid with the given number of rows and columns. This also emits a `size_set` signal and initializes the `placed_objects` array.
+
+This function creates a new garden with the specified number of rows and columns. It emits the `cleared` and `size_set` signals and initializes the `placed_objects` array.
 
 ### `place_object(row: int, column: int, object_key: String)`
-Places an object with the given key at the specified location in the garden grid. This also emits an `object_placed` signal.
+
+This function places an object at the specified row and column in the garden. It updates the `placed_objects` array and emits the `object_placed` signal.
 
 ### `remove_object(row: int, column: int)`
-Removes the object at the specified location in the garden grid. This also emits an `object_removed` signal.
+
+This function removes an object from the specified row and column in the garden. It updates the `placed_objects` array and emits the `object_removed` signal.
 
 ### `move_object(old_row: int, old_column: int, row: int, column: int)`
-Moves an object from one location to another in the garden grid.
 
-### `save_to_file(file: FileAccess)`
-Saves the current state of the garden to a file. The file must already be open for writing. This method currently only saves the garden plan, but it can be extended to save other parts of a project.
+This function moves an object from one location to another in the garden. It uses the `remove_object` and `place_object` functions to update the `placed_objects` array.
 
-### `load_from_file(file: FileAccess)`
-Loads a garden state from a file. The file must already be open for reading. This method currently only loads the garden plan, but it can be extended to load other parts of a project.
+### `save_to_file(file:FileAccess)`
+
+This function saves the garden data to a file. The file must already be open for writing. It saves the number of rows, columns, and the `placed_objects` array.
+
+### `load_from_file(file:FileAccess)`
+
+This function loads garden data from a file. The file must already be open for reading. It loads the number of rows, columns, and the `placed_objects` array, and emits the `cleared` and `size_set` signals.
+
+### `show_garden_details(placed_objects)`
+
+This function emits the `show_garden_details` signal with the `placed_objects` array as a parameter.
+
+### `get_placed_objects()`
+
+This function emits the `get_placed_objects` signal with the `placed_objects` array as a parameter.
+
+---
