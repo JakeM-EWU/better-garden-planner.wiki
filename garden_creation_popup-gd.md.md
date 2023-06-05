@@ -1,26 +1,33 @@
 # garden_creation_popup.gd
 
-`garden_creation_popup.gd` extends `Panel` and is responsible for handling the creation of a new garden.
+[View File](https://github.com/jake-mcg/better-garden-planner/blob/main/assets/scripts/garden_creation_popup.gd)
 
-## Properties
+The `garden_creation_popup.gd` script defines a class named `GardenCreationPanel` that extends the `Panel` class. This script is responsible for handling the garden creation popup, including updating sliders and spin boxes, and handling button presses.
 
-- `x_slider`, `x_spin_box`, `y_slider`, `y_spin_box`, `create_button`, `project_name`: `onready` references to various UI elements on the panel.
+## Variables
 
-## Signals
+- `x_slider`: A reference to the X dimension slider.
+- `x_spin_box`: A reference to the X dimension spin box.
+- `y_slider`: A reference to the Y dimension slider.
+- `y_spin_box`: A reference to the Y dimension spin box.
+- `create_button`: A reference to the create button.
 
-### `dimensions_selected(x_dimension, y_dimension)`
-Emit this signal when the create button is pressed with the selected x and y dimensions.
-
-## Methods
+## Functions
 
 ### `on_x_slider_change(value)`, `on_y_slider_change(value)`, `on_x_spin_box_change(value)`, `on_y_spin_box_change(value)`
-These methods are called when the value of the corresponding slider or spin box changes. They update the corresponding UI element's value to match.
+
+These functions are called when the value of the respective slider or spin box changes. They update the value of the corresponding spin box or slider to match the new value.
 
 ### `on_create_button_pressed()`
-This method is called when the create button is pressed. It checks if the chosen values are valid and, if they are, emits the `dimensions_selected` signal with the selected dimensions.
+
+This function is called when the create button is pressed. It checks if the selected dimensions are valid and emits the `dimensions_selected_or_cancelled` signal with the selected dimensions.
 
 ### `_on_new_button_pressed()`
-Makes the panel visible.
+
+This function is called when the new button is pressed. It makes the panel visible.
 
 ### `_on_exit_button_pressed()`
-Makes the panel invisible.
+
+This function is called when the exit button is pressed. It emits the `dimensions_selected_or_cancelled` signal with -1, -1 and makes the panel invisible.
+
+---
