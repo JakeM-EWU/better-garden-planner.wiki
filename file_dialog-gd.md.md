@@ -1,23 +1,25 @@
 # file_dialog.gd
 
-`file_dialog.gd` extends `FileDialog` and is responsible for handling file selection or cancellation.
+[View File](https://github.com/jake-mcg/better-garden-planner/blob/main/assets/scripts/file_dialog.gd)
 
-## Properties
+The `file_dialog.gd` script extends the `FileDialog` class. This script is responsible for handling file dialog operations, including selecting a file and handling file selection or cancellation events.
 
-- `default_path`: Exports a default path to the "projects" folder in the user directory.
+## Variables
 
-## Signals
+- `default_path`: The default path for the file dialog. Set to "user://projects".
 
-### `file_selected_or_cancelled(path:String)`
-This signal wraps the underlying `FileDialog`'s `file_selected` and `cancelled` signals. Emits the selected file's path, or an empty string if cancelled.
-
-## Methods
+## Functions
 
 ### `_ready()`
-Sets the current directory of the dialog and connects the signals `file_selected` and `cancelled` to their respective handlers.
+
+This function is called when the node enters the scene tree. It sets the current directory of the file dialog and connects the `file_selected` and `canceled` signals to their respective functions.
 
 ### `on_file_selected(path:String)`
-Handler for the `file_selected` signal. Emits the `file_selected_or_cancelled` signal with the selected path.
+
+This function is called when a file is selected. It emits the `file_selected_or_cancelled` signal with the selected file path.
 
 ### `on_cancelled()`
-Handler for the `cancelled` signal. Emits the `file_selected_or_cancelled` signal with an empty string.
+
+This function is called when the file dialog is cancelled. It emits the `file_selected_or_cancelled` signal with an empty string.
+
+---
