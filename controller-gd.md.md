@@ -1,50 +1,91 @@
-# Controller.gd
+---
 
-`Controller.gd` is a key script that acts as the intermediary between the user interface and the garden data model. It extends `Node`, and is responsible for managing UI signals, saving and loading garden states, and creating the garden.
+# controller.gd
 
-## Properties
+[View File](https://github.com/jake-mcg/better-garden-planner/blob/main/assets/scripts/controller.gd)
 
-- `_garden_creation_popup_scene`: A preloaded scene for creating gardens.
-- `_ui`: An `onready` reference to the `UI` node.
-- `_garden_data`: An `onready` reference to the `Garden` node.
+The `controller.gd` script defines a class named `Controller` that extends the `Node` class. This script is responsible for managing the main game logic, including user interactions and file operations.
 
-## Methods
+## Constants
+
+- `UserProjectsDirectory`: The directory where user projects are saved. Set to "user://projects".
+
+## Variables
+
+- `_garden_creation_popup_scene`: A preloaded scene for the garden creation popup.
+- `_ui`: A reference to the `Ui` node.
+- `_garden_data`: A reference to the `Garden` node.
+
+## Functions
 
 ### `_ready()`
-This method is called when the node is added to the scene. It connects UI signals and creates a default garden of size 100x100. It also checks and creates a save folder if one doesn't exist.
+
+This function is called when the node enters the scene tree. It calls the `connect_ui_signals` function to connect UI signals.
 
 ### `connect_ui_signals()`
-Connects UI signals to appropriate handler methods.
+
+This function connects various signals from the `_ui` node to functions in the `Controller` class.
+
+### `_on_placed_objects_requested()`
+
+This function calls the `get_placed_objects` function of the `_garden
+
+_data` node when the `placed_objects_requested` signal is emitted.
 
 ### `_on_object_place_requested(row:int,column:int,object_key:String)`
-Handler for `object_place_requested` signal. It instructs the garden data model to place an object.
+
+This function calls the `place_object` function of the `_garden_data` node when the `object_place_requested` signal is emitted.
 
 ### `_on_object_remove_requested(row:int, column:int)`
-Handler for `object_remove_requested` signal. It instructs the garden data model to remove an object.
+
+This function calls the `remove_object` function of the `_garden_data` node when the `object_remove_requested` signal is emitted.
+
+### `_on_create_garden_requested(rows,columns)`
+
+This function calls the `create_garden` function when the `create_garden_requested` signal is emitted.
 
 ### `_on_object_move_requested(old_row: int, old_column: int, row: int, column: int)`
-Handler for `object_move_requested` signal. It instructs the garden data model to move an object.
+
+This function calls the `move_object` function of the `_garden_data` node when the `object_move_requested` signal is emitted.
 
 ### `_on_load_requested()`
-Handler for `load_file_requested` signal. Prompts the user to select a file and then attempts to load the garden from it.
+
+This function prompts the user to select a file to load when the `load_file_requested` signal is emitted. It then calls the `open_file_and_load` function with the selected path.
 
 ### `_on_save_requested()`
-Handler for `save_file_requested` signal. Prompts the user to select a file and then attempts to save the current garden state to it.
+
+This function prompts the user to select a file to save when the `save_file_requested` signal is emitted. It then calls the `open_file_and_save` function with the selected path.
 
 ### `_on_exit_program_requested()`
-Handler for `exit_program_requested` signal. This method closes the application.
+
+This function quits the program when the `exit_program_requested` signal is emitted.
+
+### `_on_export_image_requested()`
+
+This function exports an image of the current viewport when the `export_image_requested` signal is emitted.
 
 ### `create_garden(rows:int, columns:int)`
-Creates a new garden grid with the given number of rows and columns.
+
+This function calls the `create_garden` function of the `_garden_data` node to create a new garden.
 
 ### `create_and_load_garden(file:FileAccess)`
-Loads a garden state from the given file.
+
+This function calls the `load_from_file` function of the `_garden_data` node to load a garden from a file.
 
 ### `save_garden(file:FileAccess)`
-Attempts to save the current garden state to the given file.
+
+This function calls the `save_to_file` function of the `_garden_data` node to save the garden to a file.
 
 ### `open_file_and_load(path:String)`
-Opens a file at the given path for reading and loads a garden state from it.
+
+This function opens a file at the specified path and calls the `create_and_load_garden` function to load a garden from the file.
 
 ### `open_file_and_save(path:String)`
-Opens a file at the given path for writing and saves the current garden state to it.
+
+This function opens a file at the specified path and calls the `save_garden` function to save the garden to the file.
+
+### `_on_notebook_update_requested(new_notebook_state:Dictionary)`
+
+This function calls the `update_notebook_data` function of the `NotebookData` node when the `notebook_update_requested` signal is emitted.
+
+---
