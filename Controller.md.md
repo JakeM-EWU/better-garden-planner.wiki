@@ -1,4 +1,4 @@
-[# Controller Scene
+# Controller Scene
 
 The `Controller` scene is a Godot scene that serves as the main controller for the application. It contains the main nodes that manage the state of the application and handle user interactions.
 
