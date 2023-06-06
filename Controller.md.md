@@ -1,6 +1,6 @@
 # Controller Scene
 
-The `Controller` scene is a Godot scene that serves as the main controller for the application. It contains the main nodes that manage the state of the application and handle user interactions.
+The [`Controller` scene](https://github.com/jake-mcg/better-garden-planner/wiki/controller-gd.md) is a Godot scene that serves as the main controller for the application. It contains the main nodes that manage the state of the application and handle user interactions.
 
 ## Nodes
 
@@ -31,4 +31,4 @@ var controller = controller_scene.instance()
 get_tree().get_root().add_child(controller)
 ```
 
-In this example, the `Controller` scene is loaded, instanced, and added to the current scene. The `Controller` scene then manages the state of the application and handles user interactions.](https://github.com/jake-mcg/better-garden-planner/wiki/controller-gd.md)
+In this example, the `Controller` scene is loaded, instanced, and added to the current scene. The `Controller` scene then manages the state of the application and handles user interactions.
