@@ -1,40 +1,38 @@
-## UI
+# UI Scene
 
-This scene represents the user interface (UI) for the garden planner.
+The [UI Scene](https://github.com/jake-mcg/better-garden-planner/blob/main/assets/scenes/UI.tscn) is a Godot scene that represents the user interface of the application. It contains various nodes that manage the display and interaction of the UI components.
 
-### Properties
+## Nodes
 
-- **UI** (Node): The root node of the UI.
-- **Garden View** (TileMap): A tile map used to display the garden.
-  - **Tile Set** (TileSet): The tile set used for the garden tiles.
-  - **Format** (int): The format of the tile map.
-  - **Layers**: The layers of the tile map.
-- **Menu** (Control): A control node containing the menu options and panels.
-- **VBoxContainer** (VBoxContainer): A container node for vertical layout.
-- **MenuBarPanel** (PanelContainer): A panel container for the menu bar.
-- **MenuBar** (MenuBar): A menu bar node.
-- **File** (PopupMenu): A pop-up menu for file-related options.
-- **Edit** (PopupMenu): A pop-up menu for edit-related options.
-- **Help** (PopupMenu): A pop-up menu for help-related options.
-- **Action State Label** (Label): A label displaying the current action state.
-- **HBoxContainer** (HBoxContainer): A container node for horizontal layout.
-- **Object Library** (Object Library scene): A scene containing the object library.
-- **LeftBarPanel** (PanelContainer): A panel container for the left bar.
-- **TabContainer** (TabContainer): A tab container for different tabs.
-- **Notes** (VBoxContainer): A container for notes related to the garden.
-- **Spacer** (Control): A control node used for spacing.
+The `UI` scene consists of several nodes, including:
 
-### Scripts
+- `CanvasLayer`: This node is used to display UI elements that should always be visible on the screen, regardless of the camera's position in the 2D world. It contains several child nodes, including `Menu`, `NotebookScene`, `garden_inventory_popup`, `garden_schedule_popup`, and `Object Library`.
 
-- **ui.gd**: The script associated with the `UI` node.
-- **garden_view.gd**: The script associated with the `Garden View` tile map.
+- `Garden View`: This node is responsible for displaying the garden view in the application. It has the `garden_view.gd` script attached to it.
 
-### Connections
+- `Object Library`: This node is responsible for displaying the object library in the application. It is an instance of the `object_library.tscn` scene.
 
-- **tile_clicked**: Connected to the `_on_garden_view_tile_clicked` method in the UI script.
-- **tile_deleted**: Connected to the `_on_garden_view_tile_deleted` method in the UI script.
-- **tile_moved**: Connected to the `_on_garden_view_tile_moved` method in the UI script.
-- **tile_placed**: Connected to the `_on_garden_view_tile_placed` method in the UI script.
-- **id_pressed**: Connected to the `_on_file_id_pressed` and `_on_edit_id_pressed` methods in the UI script.
-- **object_selected**: Connected to the `_on_object_library_object_selected` method in the UI script.
+- `NotebookScene`: This node is responsible for displaying the notebook in the application. It is an instance of the `notebook.tscn` scene.
 
+- `garden_inventory_popup` and `garden_schedule_popup`: These nodes are instances of the `garden_inventory_popup.tscn` and `garden_schedule_popup.tscn` scenes, respectively. They are used to display popups for the garden inventory and schedule.
+
+The root node of the scene is `UI`, which has the `ui.gd` script attached to it. This script is responsible for managing the UI and handling user interactions. You can find more details about this script in its [documentation page](https://github.com/jake-mcg/better-garden-planner/wiki/ui-gd.md).
+
+## Usage
+
+The `UI` scene is used to manage the user interface of the application. It handles user interactions and updates the display of the UI components based on the state of the application.
+
+Here is an example of how to use the `UI` scene:
+
+```gdscript
+# Load the UI scene
+var ui_scene = load("res://assets/scenes/UI.tscn")
+
+# Instance the UI scene
+var ui = ui_scene.instance()
+
+# Add the UI instance to the current scene
+get_tree().get_root().add_child(ui)
+```
+
+In this example, the `UI` scene is loaded, instanced, and added to the current scene. The `UI` scene then manages the user interface and handles user interactions.
