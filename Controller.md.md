@@ -1,6 +1,6 @@
 # Controller Scene
 
-The [`Controller` scene](https://github.com/jake-mcg/better-garden-planner/wiki/controller-gd.md) is a Godot scene that serves as the main controller for the application. It contains the main nodes that manage the state of the application and handle user interactions.
+The [Controller scene](https://github.com/jake-mcg/better-garden-planner/wiki/controller-gd.md) is a Godot scene that serves as the main controller for the application. It contains the main nodes that manage the state of the application and handle user interactions.
 
 ## Nodes
 
