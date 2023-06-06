@@ -1,49 +1,114 @@
 # garden_view.gd
 
-`garden_view.gd` is a script that extends `TileMap` and handles the rendering and interaction of the garden view.
+[View File](https://github.com/jake-mcg/better-garden-planner/blob/main/assets/scripts/garden_view.gd)
 
-## Enums
+The `garden_view.gd` script extends the `TileMap` class. This script is responsible for handling the garden view, including placing, deleting, and moving tiles.
 
-### `Layer`
-Enumerates the different layers in the garden view:
+## Variables
 
-- `GARDEN = 0`: The garden layer.
-- `OBJECT = 1`: The object layer.
-- `GHOST = 2`: The ghost layer.
-- `UI = 3`: The UI layer.
-
-## Properties
-
-- `current_edit_state`: The current state of the garden editor (from the `Enums.Garden_Edit_State` enumeration).
+- `garden_height_in_pixels`: The height of the garden in pixels.
+- `garden_width_in_pixels`: The width of the garden in pixels.
+- `rows`: The number of rows in the garden.
+- `columns`: The number of columns in the garden.
+- `Layer`: An enum representing the different layers of the garden.
+- `PlaceableTileSourceId`, `BorderSourceId`, `PlaceUiCursorSourceId`, `DeleteUiCursorSourceId`, `MoveUiCursorSourceId`: Constants representing the source IDs of various tiles.
+- `current_edit_state`: The current state of the garden editor.
 - `_current_ui_cursor_source_id`: The source ID of the current UI cursor.
-- `_current_object_key`: The key of the current object being placed.
+- `_current_object_key`: The key of the current object.
 - `_current_object_source_id`: The source ID of the current object.
-- `currently_moving_object`: Whether an object is currently being moved.
-- `old_location`: The previous location of the object being moved.
-- `old_source_id`: The source ID of the object being moved.
+- `currently_moving_object`: A boolean indicating whether an object is currently being moved.
+- `old_location`: The old location of a moved object.
+- `old_source_id`: The old source ID of a moved object.
+- `mouse_in_menu`: A boolean indicating whether the mouse is in the menu.
 
-## Signals
+## Functions
 
-- `tile_clicked(row: int, column: int)`: Emitted when a tile in the garden is clicked.
-- `tile_placed(row: int, column: int, key: String)`: Emitted when an object tile is placed in the garden at the specified row, column, and with the object's key.
-- `tile_deleted(row: int, column: int)`: Emitted when an object tile is deleted from the garden at the specified row and column.
-- `tile_moved(old_row: int, old_column: int, new_row: int, new_column: int)`: Emitted when an object tile is moved from the old row and column to the new row and column.
+### `_ready()`
 
-## Methods
+This function is called when the node enters the scene tree. It connects various signals to their corresponding functions.
 
-- `_ready()`: Called when the node enters the scene tree for the first time.
-- `_process(delta)`: Called every frame.
-- `show_place_interface(tile)`: Shows the UI and ghost object for placing an object at the specified tile.
-- `show_delete_interface(tile)`: Shows the UI for deleting an object at the specified tile.
-- `show_move_interface(tile)`: Shows the UI and ghost object for moving an object from the old location to the specified tile.
-- `set_edit_state(state: Enums.Garden_Edit_State)`: Sets the current edit state of the garden editor.
-- `set_current_object(key: String)`: Sets the current object to be placed with the specified key.
-- `show_ui_cursor(tile: Vector2i, tilemap_spritesheet_id: int, sprite_coords: Vector2)`: Shows a UI cursor at the specified tile position with the given tilemap spritesheet ID and sprite coordinates.
-- `show_object_ghost(tile: Vector2i, tilemap_spritesheet_id: int, sprite_coords: Vector2)`: Shows a ghost object at the specified tile position with the given tilemap spritesheet ID and sprite coordinates.
-- `tile_is_empty(tile: Vector2i) -> bool`: Returns `true` if the specified tile is empty (no object).
-- `tile_is_placeable(tile: Vector2i) -> bool`: Returns `true` if the specified tile can have an object placed in it.
-- `_generate_tiles(rows: int, columns: int)`: Generates the garden tiles based on the specified number of rows and columns.
-- `_generate_border(rows: int, columns: int)`: Generates the border tiles around the garden.
-- `_coords_to_map(row: int, column: int) -> Vector2i`: Converts row and column coordinates to a `Vector2i`.
-- `_on_object_placed(row: int, column: int, object_key: String)`: Handles the signal when an object is placed in the garden.
-- `_on_object_removed(row: int, column: int)`: Handles the signal when an object is removed from the garden.
+### `_on_size_set(rows:int,columns:int)`
+
+This function is called when the size of the garden is set. It generates the tiles for the new garden.
+
+### `_on_cleared()`
+
+This function is called when the garden is cleared. It clears all layers of the garden.
+
+### `_process(delta)`
+
+This function is called every frame. It clears the ghost and UI layers, and shows the appropriate interface depending on the current edit state.
+
+### `show_place_interface(tile)`
+
+This function shows the place interface for a given tile. If the tile is empty, it shows the UI cursor and object ghost, and emits the `tile_placed` signal if the left mouse button is pressed.
+
+### `show_delete_interface(tile)`
+
+This function shows the delete interface for a given tile. If the tile is not empty, it shows the UI cursor, and emits the `tile_deleted` signal if the left mouse button is pressed.
+
+### `is_editing()`
+
+This function returns a boolean indicating whether the garden is currently being edited.
+
+### `show_move_interface(tile)`
+
+This function shows the move interface for a given tile. Depending on whether an object is currently being moved, it either shows the UI cursor and starts moving the object, or shows the UI cursor and object ghost, and emits the `tile_moved` signal if the left mouse button is pressed.
+
+### `set_edit_state(state: Enums.Garden_Edit_State)`
+
+This function sets the current edit state and resets the `currently_moving_object` variable.
+
+### `set_current_object(key: String)`
+
+This function sets the current object key and source ID.
+
+### `show_ui_cursor(tile: Vector2i, tilemap_spritesheet_id: int, sprite_coords: Vector2)`
+
+This function shows the UI cursor at a given tile.
+
+### `show_object_ghost(tile: Vector2i, tilemap_spritesheet_id: int, sprite_coords: Vector2)`
+
+This function shows the object ghost at a given tile.
+
+### `tile_is_empty(tile: Vector2i) -> bool`
+
+This function returns a boolean indicating whether a given tile
+
+# json_parser.gd
+
+[View File](https://github.com/jake-mcg/better-garden-planner/blob/main/assets/scripts/json_parser.gd)
+
+The `json_parser.gd` script extends the `Node` class. This script is responsible for parsing the JSON data related to the garden objects.
+
+## Variables
+
+- `garden_data`: A dictionary to store the garden data.
+
+## Functions
+
+### `_ready()`
+
+This function is called when the node enters the scene tree. It opens the JSON file containing the garden data, parses it, and stores the data in the `garden_data` dictionary.
+
+### `get_planting_date_range_start(object: String) -> String`
+
+This function returns the start of the planting date range for a given object.
+
+### `get_planting_date_range_end(object: String) -> String`
+
+This function returns the end of the planting date range for a given object.
+
+### `get_sowing_location(object: String) -> String`
+
+This function returns the sowing location for a given object.
+
+### `get_sprite_source_id(object: String) -> int`
+
+This function returns the sprite source ID for a given object.
+
+### `contains_dictionary(item_data: Dictionary, entry: String) -> bool`
+
+This function checks if an item has a field, and if so, whether it contains content.
+
+---
